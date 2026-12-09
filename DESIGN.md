@@ -121,7 +121,7 @@ All from Google Fonts with `display=swap`. Headings use `text-wrap: balance`, bo
 
 1. Define new colours, radii and spacing as tokens first; never hard-code them in components.
 2. Don't add figures (benchmarks, sizes, player counts, ratings, prices) unless they are measured and sourced.
-3. Don't hand-write versions, file sizes or release dates; `site.js` fills `[data-release-*]` from GitHub.
+3. Don't hand-write file sizes or release dates; `site.js` fills `[data-release-*]` from GitHub, keeping the static `1.0.4v` installer link on `download.html` as a fallback.
 4. New sections: `<section>` with `aria-labelledby`, an `h2` with an `id`, content inside `.wrap`, and `data-reveal` on blocks that should fade in.
 5. Anything that loops gets a selector in the `html.motion-paused` list and a reduced-motion path.
 6. Hover effects that move things go inside `@media (hover: hover) and (pointer: fine)`.
