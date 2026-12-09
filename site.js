@@ -282,6 +282,8 @@
   // Versions, sizes and dates come from the GitHub API, so the site never states a build that doesn't exist
   const REPO = 'oneenginedev/oneengine'
   const REPO_URL = `https://github.com/${REPO}`
+  const STORE_REPO = 'OneEngine-studio/one_engine_store'
+  const STORE_REPO_URL = `https://github.com/${STORE_REPO}`
   const versionEls = document.querySelectorAll('[data-release-version]')
   const dlTitle = document.querySelector('[data-release-title]')
   const dlStatus = document.querySelector('[data-release-status]')
