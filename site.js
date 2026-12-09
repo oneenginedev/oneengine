@@ -292,12 +292,12 @@
 
   if (versionEls.length || dlStatus || releaseList) {
     const loadReleases = async () => {
-      const key = 'oe-releases'
+      const key = 'oe-store-releases'
       try {
         const cached = JSON.parse(sessionStorage.getItem(key))
         if (cached && Date.now() - cached.t < 10 * 60 * 1000) return cached.data
       } catch {}
-      const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
+      const res = await fetch(`https://api.github.com/repos/${STORE_REPO}/releases?per_page=20`, {
         headers: { Accept: 'application/vnd.github+json' }
       })
       if (!res.ok) throw new Error(`GitHub API ${res.status}`)
