@@ -32,7 +32,7 @@ Then open http://localhost:8000. Do not open `index.html` straight from disk: th
 ## Structure
 
 - `index.html`: landing page in portfolio order: hero, marquee, Games (dark, Railbound key art and gameplay), Services, Engine (dark bento), the OneEngine Store banner, FAQ, closing call to action.
-- `download.html`: shows the latest GitHub release with its file, size and date, or "No public build yet".
+- `download.html`: links directly to the `1.0.4v` Store installer (`OneEngine-Store-Setup-1.2.0.exe`) as a static fallback and updates from the latest GitHub release when available.
 - `changelog.html`: release notes for every GitHub release.
 - `404.html`: not-found page. Its `<base href>` must match the site URL above.
 - `style.css`: all site styles. The `:root` tokens at the top are the single source of truth.
