@@ -321,7 +321,7 @@
         if (releaseList) {
           releaseList.replaceChildren(el('p', 'release-empty', 'Release notes could not be loaded right now. '))
           const a = el('a', 'text-link', 'See releases on GitHub')
-          a.href = `${REPO_URL}/releases`
+          a.href = `${STORE_REPO_URL}/releases`
           releaseList.firstChild.append(a)
         }
         return
