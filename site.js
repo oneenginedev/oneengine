@@ -327,7 +327,7 @@
       const latest = releases.find((r) => !r.prerelease) || releases[0]
 
       versionEls.forEach((node) => {
-        node.textContent = latest ? `${latest.tag_name} · ${fmtDate(latest.published_at)}` : 'No public release yet'
+        if (latest) node.textContent = `${latest.tag_name} · ${fmtDate(latest.published_at)}`
       })
 
       if (dlStatus && dlLink) {
