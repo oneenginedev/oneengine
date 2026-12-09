@@ -74,7 +74,7 @@ Outfit (headings), Manrope (body), Caveat (the one script word in the hero), Unb
 
 ## Release data
 
-Versions, file sizes, dates and the commit count are not written by hand. `site.js` reads them from the GitHub Releases API for `oneenginedev/oneengine` and caches them for 10 minutes per tab. To publish a build, create a release on GitHub and attach the Windows `.exe`, `.zip` or `.msi`: the download page links straight to that file and the changelog lists the release notes. With no releases, both pages say so.
+Versions, file sizes and dates are read from the GitHub Releases API for `OneEngine-studio/one_engine_store` (and the commit count from `oneenginedev/oneengine`), cached for 10 minutes per tab. To publish a build, create a release on GitHub and attach the Windows `.exe`, `.zip` or `.msi`: the download page links straight to that file and the changelog lists the release notes. With no releases, both pages say so.
 
 ## No mock data
 
