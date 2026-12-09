@@ -330,24 +330,17 @@
         if (latest) node.textContent = `${latest.tag_name} · ${fmtDate(latest.published_at)}`
       })
 
-      if (dlStatus && dlLink) {
-        if (latest) {
-          const asset = latest.assets.find((a) => a.name.startsWith('OneEngine-Store-Setup') && a.name.toLowerCase().endsWith('.exe')) || latest.assets.find((a) => /\.exe$/i.test(a.name)) || latest.assets.find((a) => /\.(zip|msi)$/i.test(a.name))
-          if (dlTitle) dlTitle.textContent = `Download OneEngine Store ${latest.tag_name}`
-          if (asset) {
-            dlStatus.textContent = `${asset.name}, ${fmtSize(asset.size)}, published ${fmtDate(latest.published_at)}.`
-            dlLink.href = asset.browser_download_url
-            dlLink.querySelector('span').textContent = `Download ${asset.name}`
-          } else {
-            dlStatus.textContent = `Published ${fmtDate(latest.published_at)}. Pick a file from the release page.`
-            dlLink.href = latest.html_url
-            dlLink.querySelector('span').textContent = `Open ${latest.tag_name} on GitHub`
-          }
+      if (dlStatus && dlLink && latest) {
+        const asset = latest.assets.find((a) => a.name.startsWith('OneEngine-Store-Setup') && a.name.toLowerCase().endsWith('.exe')) || latest.assets.find((a) => /\.exe$/i.test(a.name)) || latest.assets.find((a) => /\.(zip|msi)$/i.test(a.name))
+        if (dlTitle) dlTitle.textContent = `Download OneEngine Store ${latest.tag_name}`
+        if (asset) {
+          dlStatus.textContent = `${asset.name}, ${fmtSize(asset.size)}, published ${fmtDate(latest.published_at)}.`
+          dlLink.href = asset.browser_download_url
+          dlLink.querySelector('span').textContent = `Download ${asset.name}`
         } else {
-          if (dlTitle) dlTitle.textContent = 'No public build yet'
-          dlStatus.textContent = 'OneEngine Store has not published a release on GitHub yet. Watch the repository to hear when the first build is out.'
-          dlLink.href = REPO_URL
-          dlLink.querySelector('span').textContent = 'Watch on GitHub'
+          dlStatus.textContent = `Published ${fmtDate(latest.published_at)}. Pick a file from the release page.`
+          dlLink.href = latest.html_url
+          dlLink.querySelector('span').textContent = `Open ${latest.tag_name} on GitHub`
         }
       }
 
