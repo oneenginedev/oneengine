@@ -61,11 +61,13 @@ These are kept in the repo but nothing references them:
 - `gameplay-preview.mp4`, `gameplay-frame.jpg` (originals, see above)
 - `store/favicon.png`, and the duplicate bundle files in the `store/` root (`core-*.js`, `event-*.js`, `index-*.js`, `index-*.css`, `window-*.js`). The store loads its copies from `store/assets/`.
 
-To regenerate the videos from the original:
+`gameplay-preview.mp4` is the original in-game recording (1918 × 1078, 17 s). Dense foliage needs the bitrate caps below to keep each web video near 2.5 MB. To regenerate the videos and images from it:
 
 ```
-ffmpeg -i gameplay-preview.mp4 -vf scale=1280:-2 -c:v libx264 -crf 30 -preset slow -profile:v main -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 64k gameplay-preview-1280.mp4
-ffmpeg -i gameplay-preview.mp4 -vf scale=1280:-2 -c:v libvpx-vp9 -crf 46 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p -c:a libopus -b:a 40k gameplay-preview-1280.webm
+ffmpeg -i gameplay-preview.mp4 -vf scale=1280:-2 -c:v libx264 -crf 30 -maxrate 1100k -bufsize 2200k -preset slow -profile:v main -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 64k gameplay-preview-1280.mp4
+ffmpeg -i gameplay-preview.mp4 -vf scale=1280:-2 -c:v libvpx-vp9 -crf 40 -b:v 900k -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p -c:a libopus -b:a 40k gameplay-preview-1280.webm
+ffmpeg -ss 1.0 -i gameplay-preview.mp4 -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 70 gameplay-frame.webp
+ffmpeg -ss 1.0 -i gameplay-preview.mp4 -frames:v 1 -vf "scale=1200:-2,crop=1200:630" -q:v 5 og-image.jpg
 ```
 
 ## Fonts
